@@ -58,7 +58,8 @@ ApplicationWindow {
         id: logoImage
 
         source: blacknwhite.checked ? resourceHelper.imageSourcePrefix
-                                      + "images/blacknwhite.svg" : resourceHelper.imageSourcePrefix
+                                      + "images/blacknwhite.svg" :
+                                      resourceHelper.imageSourcePrefix
                                       + "images/219Design.svg"
         fillMode: Image.PreserveAspectFit
       }

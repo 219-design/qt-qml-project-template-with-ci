@@ -23,29 +23,45 @@ fi
 THISDIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 # shellcheck disable=SC1091 # rootdirhelper.bash was not specified as input
 source "${THISDIR}/../ci/rootdirhelper.bash"
+# shellcheck disable=SC1091 # utils.bash was not specified as input
+source "${THISDIR}/../ci/utils.bash" # for terminal colorization
+
+if [[ -n ${MYAPP_TEMPLATE_QT5-} ]]; then
+  # shellcheck disable=SC2154 # u_red and u_resetcolor come from utils.bash
+  echo "${u_red}THE CURRENT VERSION OF THIS SCRIPT REQUIRES Qt 6 (SIX)!${u_resetcolor}"
+  echo "(You can grab an older version from git version control if you need it for Qt5.)"
+  if [[ -n ${UTILS_WE_ARE_RUNNING_IN_CI-} ]]; then
+    # Allow CI to pass (on Qt5 jobs we simply skip qml formatter enforcement check).
+    exit 0
+  else
+    exit 1
+  fi
+fi
 
 DL_FOLDER=${CUR_GUICODE_ROOT}/dl_third_party
 if [[ -n ${MYAPP_TEMPLATE_DL_FOLDER_OVERRIDE-} ]]; then
   DL_FOLDER=${MYAPP_TEMPLATE_DL_FOLDER_OVERRIDE}
 fi
 
-MY_QT_VERSION=6.2.2
-MY_FMT_EXTRAARGS="-i 2" # newer qmlfmt supports indent spaces count
+qml_formatter="${DL_FOLDER}/Qt_desktop/${MYAPP_QT_VER}/gcc_64/bin/qmlformat"
 
-if [[ "$OSTYPE" == "darwin"* ]]; then
-  qml_formatter="${DL_FOLDER}/Qt_desktop/${MY_QT_VERSION}/macos/extrabin/qmlfmt"
-else
-  export LD_LIBRARY_PATH="${DL_FOLDER}/Qt_desktop/6.10.2/gcc_64/lib"
-  qml_formatter="${DL_FOLDER}/Qt_desktop/${MY_QT_VERSION}/gcc_64/extrabin/qmlfmt"
-fi
+MY_FMT_EXTRAARGS=" -w 2 --semicolon-rule essential --column-width 94 "
 
 check_format() {
-  if [ $only_report != 0 ]; then
+  if [ "$only_report" != 0 ]; then
       while read -r fl; do
           echo checking format of "$fl"
+          set +x
           # shellcheck disable=SC2086 # intentionally unquoted args (we want splitting)
-          result=$("$qml_formatter" -l "$fl" ${MY_FMT_EXTRAARGS})
-          if [[ ! -z "$result" ]]; then
+          result=$("$qml_formatter" "$fl" ${MY_FMT_EXTRAARGS})
+
+          set +e
+          diff <(echo "$result") <(cat "${fl}")
+          diff_rslt=$?
+          set -Eeuxo pipefail
+          # per 'man diff': Exit status is 0 if inputs are the same
+          # If someone disables 'set -e', then explicitly fail here regardless:
+          if [ $diff_rslt != 0 ]; then #echo early termination at $LINENO; return 255; fi
               # https://stackoverflow.com/a/34066473/10278 (find string in bash array)
               # shellcheck disable=SC2068 # intentionally unquoted
               if echo ${the_exclusions[@]} | grep -q -w "$fl"; then
@@ -71,7 +87,7 @@ check_format() {
         echo "INTENTIONAL EXLUSION OF $fl"
       else
         # shellcheck disable=SC2086 # intentionally unquoted args (we want splitting)
-        "$qml_formatter" -w "$fl" ${MY_FMT_EXTRAARGS}
+        "$qml_formatter" -i "$fl" ${MY_FMT_EXTRAARGS}
       fi
   done
 }

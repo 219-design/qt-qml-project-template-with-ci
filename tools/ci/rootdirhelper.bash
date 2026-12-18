@@ -28,6 +28,7 @@ fi
 
 CLANG_COVERAGE_DATA_DIR="${BUILDOUT_DBG}/coverage_data/"
 
+export MYAPP_QT_VER=6.12.0
 
 export CUR_GIT_ROOT
 export CUR_GUICODE_ROOT

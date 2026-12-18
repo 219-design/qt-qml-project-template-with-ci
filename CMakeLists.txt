@@ -52,12 +52,18 @@ if(NOT
    DEFINED
    ENV{MYAPP_TEMPLATE_QT5}
 )
+  # Qt's QmlAssetDownloader plugin needs the TaskTree module, which we don't
+  # install (we don't use AssetDownloader). Skip looking for it, so CMake
+  # doesn't warn that the package was found but is unusable.
+  # Remove this if we ever use QtQuick.AssetDownloader or install TaskTree.
+  set(CMAKE_DISABLE_FIND_PACKAGE_Qt6QmlAssetDownloaderPrivate
+      TRUE
+  )
   find_package(
     Qt6
     CONFIG
     REQUIRED
     COMPONENTS Core
-               CorePrivate
                Qml
                Quick
                QuickControls2
@@ -67,7 +73,7 @@ if(NOT
 
   qt_standard_project_setup(
     REQUIRES
-    6.10.2
+    6.12.0
   )
 else()
   find_package(

@@ -31,7 +31,10 @@ else
    qttools
 
   # we still need qt6 in order to execute qmlfmt.
-  # TODO: update our qmlfmt binary so we can use Qt 6.10.2
+  # However, note that this is "frozen" at 6.2.2, because we do not plan to
+  # support Qt5 CI jobs much longer, and do not want to upgrade qmlfmt to match the latest
+  # Qt6, because qmlfmt is also "frozen" and deprecated (for our purposes).
+  # (On our Qt6 CI jobs we use qmlformat instead of qmlfmt.)
   bash -x $CUR_GUICODE_ROOT/tools/ci/install-qt.sh \
    --directory $DL_FOLDER/Qt_desktop \
    --version 6.2.2 \

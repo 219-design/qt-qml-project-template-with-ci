@@ -5,6 +5,9 @@ set -Eeuxo pipefail # https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo
 CUR_GIT_ROOT=$(git rev-parse --show-toplevel)
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 
+# shellcheck disable=SC1091 # rootdirhelper.bash was not specified as input
+source "${DIR}/rootdirhelper.bash"
+
 DL_FOLDER=$CUR_GIT_ROOT/dl_third_party
 if [[ -n ${MYAPP_TEMPLATE_DL_FOLDER_OVERRIDE-} ]]; then
   DL_FOLDER=${MYAPP_TEMPLATE_DL_FOLDER_OVERRIDE}
@@ -28,17 +31,17 @@ pip3 install --break-system-packages -r ${DIR}/for_pip/requirements.txt # instal
 
 python3 -m aqt version # print version in CI log
 
-if [ -d $DL_FOLDER/Qt_desktop/6.10.2/macos/bin ]; then
+if [ -d $DL_FOLDER/Qt_desktop/${MYAPP_QT_VER}/macos/bin ]; then
     echo "no need to download qt for desktop"
 else
 
   # https://github.com/miurahr/aqtinstall/issues/126 "Installing smaller subset of the libraries"
-  python3 -m aqt install-qt --base "${QTSIXMIRROR}" --outputdir $DL_FOLDER/Qt_desktop mac desktop 6.10.2 --modules \
+  python3 -m aqt install-qt --base "${QTSIXMIRROR}" --outputdir $DL_FOLDER/Qt_desktop mac desktop ${MYAPP_QT_VER} --modules \
    qtconnectivity \
    qtimageformats \
    qt5compat
 
-  python3 -m aqt install-qt --base "${QTSIXMIRROR}" --outputdir $DL_FOLDER/Qt_desktop mac ios 6.10.2 --modules \
+  python3 -m aqt install-qt --base "${QTSIXMIRROR}" --outputdir $DL_FOLDER/Qt_desktop mac ios ${MYAPP_QT_VER} --modules \
    qtconnectivity \
    qtimageformats \
    qt5compat

@@ -1,9 +1,9 @@
-import QtQuick 2.12
 // Copyright (c) 2020, 219 Design, LLC
 // See LICENSE.txt
 // https://www.219design.com
 // Software | Electrical | Mechanical | Product Design
 pragma Singleton
+import QtQuick 2.12
 
 // If we need to expand this or make it configurable, then refer to:
 // https://stackoverflow.com/questions/44389883/dynamically-change-qml-theme-at-runtime-on-mouseclick
@@ -118,7 +118,8 @@ Item {
   property color primaryButtonFill: secondaryMedium
 
   property color helpOrInfoColor: "#3E8E61"
-  property color successColor: "#80a05c" // common advice says to AVOID using theme/brand colors for success/fail/warning
+  property color successColor:
+    "#80a05c" // common advice says to AVOID using theme/brand colors for success/fail/warning
   property color warningColor: "#fd9024"
   property color dangerColor: "#f44336"
 
@@ -143,12 +144,14 @@ Item {
   property font regIconStretchToMaxFitFont
   regIconStretchToMaxFitFont.bold: regIconFont.bold
   regIconStretchToMaxFitFont.underline: regIconFont.underline
-  regIconStretchToMaxFitFont.pixelSize: 1000 // intentionally ridiculous. use with 'fontSizeMode: Text.Fit'
+  regIconStretchToMaxFitFont.pixelSize:
+    1000 // intentionally ridiculous. use with 'fontSizeMode: Text.Fit'
   regIconStretchToMaxFitFont.family: regIconFont.family
 
   property font solidIconStretchToMaxFitFont
   solidIconStretchToMaxFitFont.bold: solidIconFont.bold
   solidIconStretchToMaxFitFont.underline: solidIconFont.underline
-  solidIconStretchToMaxFitFont.pixelSize: 1000 // intentionally ridiculous. use with 'fontSizeMode: Text.Fit'
+  solidIconStretchToMaxFitFont.pixelSize:
+    1000 // intentionally ridiculous. use with 'fontSizeMode: Text.Fit'
   solidIconStretchToMaxFitFont.family: solidIconFont.family
 }

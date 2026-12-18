@@ -1,4 +1,3 @@
-
 /*
 Declaration of QML Imports required by the app.
 

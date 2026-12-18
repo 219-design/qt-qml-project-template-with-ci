@@ -60,6 +60,13 @@ target_link_libraries(
 )
 
 if(ANDROID)
+  # CorePrivate needed on Android (for qandroidextras_p.h)
+  find_package(
+    Qt6
+    CONFIG
+    REQUIRED
+    COMPONENTS CorePrivate
+  )
   target_link_libraries(
     lib_app
     PRIVATE Qt::CorePrivate

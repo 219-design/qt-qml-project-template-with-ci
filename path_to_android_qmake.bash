@@ -12,11 +12,14 @@ source "${THISDIR}/tools/ci/rootdirhelper.bash"
 
 DL_FOLDER_ANDROID=$DL_FOLDER/android_kits
 
-# Note: 27.2.12479018 is also known as Android NDK r27c.
-# Qt 6.10.2 requires r27c, per:
-#  https://wiki.qt.io/Qt_6.10_Tools_and_Versions#Software_configurations_for_Qt_6.10.2
+# Note: 30.0.16248370 is also known as Android NDK r30.
+# Qt 6.12.0 for Android is built with NDK r30, and Qt recommends that apps
+# use the same NDK version (to avoid missing-symbol errors), per:
+#  https://doc.qt.io/qt-6.12/supported-platforms.html
+#  https://doc.qt.io/qt-6.12/android-configure-dev-environment.html
+#  https://doc.qt.io/qt-6.12/android-building.html
 
 export ANDROID_SDK_ROOT=$DL_FOLDER_ANDROID
-export ANDROID_NDK_ROOT=$DL_FOLDER_ANDROID/ndk/27.2.12479018/
+export ANDROID_NDK_ROOT=$DL_FOLDER_ANDROID/ndk/30.0.16248370/
 
-export PATH="$DL_FOLDER/Qt_desktop/6.10.2/android_armv7/bin/:$PATH"
+export PATH="$DL_FOLDER/Qt_desktop/${MYAPP_QT_VER}/android_armv7/bin/:$PATH"

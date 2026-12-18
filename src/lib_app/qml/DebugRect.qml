@@ -24,8 +24,8 @@ Item {
     // then every instance of DebugRect will become visible:
     var detectionInQt5 = (Material.accent == sentinelColor)
     // See the `runscene` script in this repo. Qt6 requires a new approach:
-    var detectionInQt6 = ('-myqmldebug' == Qt.application.arguments.find(
-                            element => element == '-myqmldebug'))
+    var detectionInQt6 = ('-myqmldebug' == Qt.application.arguments.find(element => element
+                                                                                    == '-myqmldebug'))
 
     // Either detection mechanism can enable the DebugRect(s):
     detectionInQt5 || detectionInQt6
@@ -39,7 +39,8 @@ Item {
   // or darker as needed (if, for example, the UI design suddenly calls for more purple and
   // we want to make our highlight purple lighter to get contrast). The words
   // that are "fixed forever" are the ones below (lines 38-47)
-  readonly property var setOfColors: ['darkred', 'orangered', 'goldenrod', 'yellow', 'forestgreen', 'blue', 'aqua', 'purple', 'olive', 'teal']
+  readonly property var setOfColors: ['darkred', 'orangered', 'goldenrod', 'yellow',
+    'forestgreen', 'blue', 'aqua', 'purple', 'olive', 'teal']
 
   readonly property color red: root.setOfColors[0]
   readonly property color orange: root.setOfColors[1]
@@ -54,7 +55,8 @@ Item {
 
   Component.onCompleted: {
     var warningText = 'Please always explicitly choose a standard color for each DebugRect.'
-    var infoText = 'By explicitly choosing a standard color, you provide a way for developers to grep the codebase to find elements according to their debug highlight color.'
+    var infoText
+        = 'By explicitly choosing a standard color, you provide a way for developers to grep the codebase to find elements according to their debug highlight color.'
     if (!root.color) {
       console.warn(warningText)
       console.info(infoText)

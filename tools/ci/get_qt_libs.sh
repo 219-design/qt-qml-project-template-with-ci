@@ -30,7 +30,7 @@ pipx install aqtinstall
 
 aqt version # print version in CI log
 
-if [ -d "$DL_FOLDER/Qt_desktop/6.10.2/gcc_64/bin" ]; then
+if [ -d "$DL_FOLDER/Qt_desktop/${MYAPP_QT_VER}/gcc_64/bin" ]; then
     echo "no need to download qt for desktop"
 else
 
@@ -38,7 +38,7 @@ else
   if [[ -z ${MYAPP_TEMPLATE_QT5-} || -n ${UTILS_WE_ARE_RUNNING_IN_CI-} ]]; then
     # https://github.com/miurahr/aqtinstall/issues/126 "Installing smaller subset of the libraries"
     aqt install-qt --base "${QTSIXMIRROR}" --outputdir "$DL_FOLDER/Qt_desktop" \
-     linux desktop 6.10.2 --modules \
+     linux desktop "${MYAPP_QT_VER}" --modules \
      qtconnectivity \
      qtimageformats \
      qt5compat
@@ -62,6 +62,11 @@ else
 
     # we still need qt6 in order to execute qmlfmt.
     # https://github.com/miurahr/aqtinstall/issues/126 "Installing smaller subset of the libraries"
+    #
+    # However, note that this is "frozen" at 6.10.2, because we do not plan to
+    # support Qt5 CI jobs much longer, and do not want to upgrade qmlfmt to match the latest
+    # Qt6, because qmlfmt is also "frozen" and deprecated (for our purposes).
+    # (On our Qt6 CI jobs we use qmlformat instead of qmlfmt.)
     aqt install-qt --base "${QTMIRROR}" --outputdir "$DL_FOLDER/Qt_desktop" linux desktop 6.10.2 --modules \
      qt5compat
   fi

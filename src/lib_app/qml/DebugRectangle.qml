@@ -20,8 +20,8 @@ Rectangle {
     // then every instance of DebugRect will become visible:
     var detectionInQt5 = (Material.accent == sentinelColor)
     // See the `runscene` script in this repo. Qt6 requires a new approach:
-    var detectionInQt6 = ('-myqmldebug' == Qt.application.arguments.find(
-                            element => element == '-myqmldebug'))
+    var detectionInQt6 = ('-myqmldebug' == Qt.application.arguments.find(element => element
+                                                                                    == '-myqmldebug'))
 
     // Either detection mechanism can enable the DebugRect(s):
     detectionInQt5 || detectionInQt6

@@ -1,4 +1,3 @@
-import QtQuick 2.12
 // Copyright (c) 2020, 219 Design, LLC
 // See LICENSE.txt
 // https://www.219design.com
@@ -10,6 +9,7 @@ import QtQuick 2.12
 // needed LoggingCategory definitions into a singleton and import this where
 // needed."
 pragma Singleton
+import QtQuick 2.12
 
 Item {
   property alias guiTests: gui
