@@ -23,6 +23,11 @@ function missing_primary_branch() {
 PRIMARY_BRANCH=origin/main
 echo "Primary branch is ${PRIMARY_BRANCH}."
 
+# Ensure HEAD and PRIMARY_BRANCH have enough history to find the merge-base
+if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+    git fetch --no-tags --unshallow "${PRIMARY_BRANCH%%/*}" "${PRIMARY_BRANCH#*/}" "$(git rev-parse HEAD)"
+fi
+
 trap missing_primary_branch EXIT
 ancestor_commit=$(git merge-base "${PRIMARY_BRANCH}" HEAD)
 trap "" EXIT

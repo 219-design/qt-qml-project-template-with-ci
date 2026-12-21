@@ -14,10 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      # FUTURE: should update this (like all the other workflows), however:
-      #   To update this we need to see why it then cannot find origin/main,
-      #   which is needed as PRIMARY_BRANCH in our `verify_authors.sh`
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
 
       # Remove apt repos that are known to break from time to time
       # See https://github.com/actions/virtual-environments/issues/323
