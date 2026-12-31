@@ -2,7 +2,17 @@
 
 set -Eeuxo pipefail # https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
 
-sudo xcode-select -s "/Applications/Xcode_16.1.0.app"
+# When changing this, check "Installed Simulators" (not just "Installed SDKs") in:
+#   https://github.com/actions/runner-images/blob/main/images/macos/macos-15-arm64-Readme.md
+#   (or the latest or most relevant Readme)
+sudo xcode-select -s "/Applications/Xcode_16.4.0.app"
+
+# Print to CI log.
+xcodebuild -version
+xcrun simctl list runtimes || true
+# Depending on output of `simctl list` line (above), we might be running into:
+#   https://github.com/actions/runner-images/issues/12948
+#   https://github.com/actions/runner-images/issues/15247
 
 CUR_GIT_ROOT=$(git rev-parse --show-toplevel)
 

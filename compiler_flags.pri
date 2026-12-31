@@ -135,4 +135,11 @@ ios|macx {
         "
 }
 
+ios {
+    # For iOS apps, qmake generates an Xcode project. Xcode then adds its own '-I' paths
+    # (DerivedSources, etc) without creating those directories. We cannot control that, and
+    # newer clang (seen in Xcode 16.4, not 16.1) diagnoses it. (Must come after -Wmissing-include-dirs.)
+    QMAKE_CXXFLAGS += -Wno-missing-include-dirs
+}
+
 !include($$top_srcdir/src/assert/assert.pri) { error() } # allows all code to include util-assert.h

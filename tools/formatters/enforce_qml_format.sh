@@ -43,7 +43,13 @@ if [[ -n ${MYAPP_TEMPLATE_DL_FOLDER_OVERRIDE-} ]]; then
   DL_FOLDER=${MYAPP_TEMPLATE_DL_FOLDER_OVERRIDE}
 fi
 
-qml_formatter="${DL_FOLDER}/Qt_desktop/${MYAPP_QT_VER}/gcc_64/bin/qmlformat"
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  QT_HOST_DIR=macos
+else
+  QT_HOST_DIR=gcc_64
+fi
+
+qml_formatter="${DL_FOLDER}/Qt_desktop/${MYAPP_QT_VER}/${QT_HOST_DIR}/bin/qmlformat"
 
 MY_FMT_EXTRAARGS=" -w 2 --semicolon-rule essential --column-width 94 "
 

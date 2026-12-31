@@ -2,7 +2,7 @@ name: Mac2023_CI
 
 on:
   workflow_dispatch:
-  # push: # <---- failing. we need to update build scripts for newer Xcode
+  push:
 
 jobs:
   build:
