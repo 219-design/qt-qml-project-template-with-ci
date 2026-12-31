@@ -1,9 +1,7 @@
 ./build_app.sh
-./build_cmake_app.sh
 ./build_ios_app.sh
 ./cookiecutter/cutterize_and_test.sh
 ./install_linux.sh
-./run_all_tests.sh
 ./tools/auto_test/process_coverage_data.sh
 ./tools/ci/build_android_app.sh
 ./tools/ci/get_android_toolchain.sh

@@ -38,7 +38,16 @@ file /usr/bin/c++ || true # cmake seems to choose `c++`, so print what it's link
 file /etc/alternatives/c++ || true
 c++ --version || true
 
-MYAPP_JOBS="-j$(nproc)"
+# Beyond just telling make to use all `nproc` core count, let's ask it to note
+# how many cores are already under load (with --max-load), then FURTHER allow:
+# (at your option) set $withheld_core_count in your environment to lower the load
+# ceiling, leaving slack for other work on your machine.
+max_load=$(( $(nproc) - ${withheld_core_count:-0} ))
+if (( max_load < 1 )); then
+  max_load=1
+fi
+# Note: '--max-load' sees /proc/loadavg - Above 1.00 x core_count, work is queueing.
+MYAPP_MAKE_ARGS=( "-j$(nproc)" "--max-load=${max_load}" )
 
 if [[ "$OSTYPE" == "cygwin" || "$OSTYPE" == "msys" ]]; then
   if [[ -z ${VCToolsInstallDir-} ]]; then
@@ -49,7 +58,7 @@ if [[ "$OSTYPE" == "cygwin" || "$OSTYPE" == "msys" ]]; then
   fi
 
   makecmd=nmake
-  MYAPP_JOBS=""
+  MYAPP_MAKE_ARGS=() # nmake supports neither -j nor --max-load
   MYAPP_EXTRA_CONF=( "-G" "NMake Makefiles" )
 
   MSVCPATHFORBUILDING=$(cygpath -u "${VCToolsInstallDir}/bin/HOSTx64/x64")
@@ -96,13 +105,13 @@ pushd "${chosen_folder}"
   # Refer to: https://github.com/219-design/qt-qml-project-template-with-ci/blob/main/OUR_CMAKE_USAGE_GUIDELINES.md#avoid-unigenerator-assumption
   # And: https://github.com/219-design/qt-qml-project-template-with-ci/blob/main/OUR_CMAKE_USAGE_GUIDELINES.md#always-supply-a-buildtype-at-command-line
   cmake \
-    ${MYAPP_EXTRA_CONF[@]} \
+    "${MYAPP_EXTRA_CONF[@]}" \
     -DCMAKE_BUILD_TYPE:STRING="${chosen_buildtype}" \
     -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON \
     -DCMAKE_EXPORT_COMPILE_COMMANDS:BOOL=ON \
     "${DIR}"
 
-  ${makecmd} ${MYAPP_JOBS}
+  "${makecmd}" "${MYAPP_MAKE_ARGS[@]}"
 
   # Puts necessary items side-by-side with app exe
   cmake --install . --config "${chosen_buildtype}" --prefix "${chosen_folder}"/install

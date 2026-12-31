@@ -21,8 +21,10 @@ fi
 
 THISDIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 
+# shellcheck disable=SC1091 # rootdirhelper.bash was not specified as input
 source "${THISDIR}/tools/ci/rootdirhelper.bash"
-source ${THISDIR}/tools/ci/utils.bash # will compute UTILS_WE_ARE_RUNNING_IN_CI
+# shellcheck disable=SC1091 # utils.bash was not specified as input
+source "${THISDIR}/tools/ci/utils.bash" # will compute UTILS_WE_ARE_RUNNING_IN_CI
 
 if [[ -n ${UTILS_WE_ARE_RUNNING_IN_CI-} ]];
 # The '-' hyphen above tests without angering the 'set -u' about unbound variables
@@ -51,10 +53,10 @@ fi
 
 if [[ "$OSTYPE" == "cygwin" || "$OSTYPE" == "msys" ]]; then
   #tools/formatters/enforce_qml_format.sh ${THISDIR}/src check_only # TODO: qmlfmt on win32?
-  tools/formatters/enforce_clang_format.sh ${THISDIR}/src check_only
+  tools/formatters/enforce_clang_format.sh "${THISDIR}/src" check_only
 else
   # This runs on linux and macos:
-  tools/formatters/enforce_qml_format.sh ${THISDIR}/src check_only
+  tools/formatters/enforce_qml_format.sh "${THISDIR}/src" check_only
 
   # Next we restrict narrowly downward from "unices/unixes" to just linux:
   if [[ "$OSTYPE" != "darwin"* ]]; then
@@ -66,7 +68,7 @@ else
     # causing us to fail the format check on one platform in such a way that "fixing it"
     # then causes it to fail on a different platform.
     # Therefore, just run this on linux and windows (but not mac) for now:
-    tools/formatters/enforce_clang_format.sh ${THISDIR}/src check_only
+    tools/formatters/enforce_clang_format.sh "${THISDIR}/src" check_only
   fi
 fi
 
@@ -87,7 +89,7 @@ else
 
   if [[ -z ${MYAPP_TEMPLATE_QT5-} ]]; then
     # Nice-to-have: figure out why cmake-qt6 moved `app` such that we now need this.
-    ln -sf bin/app ${BUILDOUT_DBG}/stage/app
+    ln -sf bin/app "${BUILDOUT_DBG}/stage/app"
   fi
 fi
 
@@ -116,7 +118,7 @@ fi
 # put our QML-warnings suppressions list where it can be found during testing:
 cp tools/gui_test/app_qml_suppressed_warnings.txt /tmp/
 if [[ "$OSTYPE" == "darwin"* ]]; then
-  cp tools/gui_test/app_qml_suppressed_warnings.txt ${TMPDIR}/
+  cp tools/gui_test/app_qml_suppressed_warnings.txt "${TMPDIR}/"
 fi
 
 # run gui tests which execute the actual app binary:
@@ -131,10 +133,11 @@ fi
 
 if [[ -n ${XDISPLAY-} ]]; then
   if [[ "$OSTYPE" != "darwin"* ]]; then
-    kill -SIGINT $VIRT_FB_PID
+    kill -SIGINT "$VIRT_FB_PID"
   fi
 fi
 
 echo 'We assume this was run with '\''set -e'\'' (look at upper lines of this script).'
 echo 'Assuming so, then getting here means:'
+# shellcheck disable=SC2154 # u_green and u_resetcolor come from utils.bash
 echo "${u_green}run_all_tests SUCCESS${u_resetcolor}"
