@@ -54,13 +54,19 @@ if(NOT
 )
   # Qt's QmlAssetDownloader plugin needs the TaskTree module, which we don't
   # install (we don't use AssetDownloader). Skip looking for it, so CMake
-  # doesn't warn that the package was found but is unusable.
-  # Remove this if we ever use QtQuick.AssetDownloader or install TaskTree.
+  # doesn't warn that the package was found but is unusable. Remove this if we
+  # ever use QtQuick.AssetDownloader or install TaskTree.
   set(CMAKE_DISABLE_FIND_PACKAGE_Qt6QmlAssetDownloaderPrivate
       TRUE
   )
+  # Using 'EXACT' can prevent confusion across a development team, saving time
+  # in case someone's dev environment mistakenly picked up an unexpected Qt
+  # installation and resulted in that contributor seeing warnings or things that
+  # no one else can reproduce.
   find_package(
     Qt6
+    EXACT
+    6.12.0
     CONFIG
     REQUIRED
     COMPONENTS Core
