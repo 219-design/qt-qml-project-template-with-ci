@@ -83,8 +83,8 @@ target_include_directories(
   util_tests
   SYSTEM
   PRIVATE
-    ${PROJECT_SOURCE_DIR}/third_party/googletest-release-1.11.0/googlemock/include
-    ${PROJECT_SOURCE_DIR}/third_party/googletest-release-1.11.0/googletest/include
+    ${PROJECT_SOURCE_DIR}/third_party/googletest-1.18.0/googlemock/include
+    ${PROJECT_SOURCE_DIR}/third_party/googletest-1.18.0/googletest/include
 )
 
 target_include_directories(
@@ -101,8 +101,7 @@ if(UNIX)
   # Fixing: undefined reference to symbol 'pthread_getspecific@@GLIBC_2.2.5' Due
   # to:
   #
-  # gtest-port.h:1767:    DeleteThreadLocalValue(pthread_getspecific(key_));
-  # gtest-port.h:1804:
+  # gtest-port.h: DeleteThreadLocalValue(pthread_getspecific(key_));
   # static_cast<ThreadLocalValueHolderBase*>(pthread_getspecific(key_));
   set(PThreadLib
       -pthread

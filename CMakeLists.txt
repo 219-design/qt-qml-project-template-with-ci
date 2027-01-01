@@ -191,8 +191,8 @@ add_subdirectory(
   src/util
 )
 add_subdirectory(
-  third_party/googletest-release-1.11.0/googlemock
+  third_party/googletest-1.18.0/googlemock
 )
 add_subdirectory(
-  third_party/googletest-release-1.11.0/googletest
+  third_party/googletest-1.18.0/googletest
 )

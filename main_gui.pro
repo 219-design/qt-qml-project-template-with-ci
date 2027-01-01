@@ -17,8 +17,8 @@ SUBDIRS = \
     libstyles \
     libtestmain \
     minutil \
-    third_party/googletest-release-1.11.0/googlemock \
-    third_party/googletest-release-1.11.0/googletest \
+    third_party/googletest-1.18.0/googlemock \
+    third_party/googletest-1.18.0/googletest \
     util \
     util_tests
 
@@ -33,8 +33,8 @@ util.file = src/util/util.pro
 util_tests.file = src/util/util_tests.pro
 
 # third_party projects
-googlemock.file = third_party/googletest-release-1.11.0/googlemock/googlemock.pro
-googletest.file = third_party/googletest-release-1.11.0/googletest/googletest.pro
+googlemock.file = third_party/googletest-1.18.0/googlemock/googlemock.pro
+googletest.file = third_party/googletest-1.18.0/googletest/googletest.pro
 
 # The 'app' does not directly depend on this entire set of libraries.
 # Instead, think of this massive dependency list as a way for us to tell qmake
@@ -47,8 +47,8 @@ app.depends = \
     libstyles \
     libtestmain \
     minutil \
-    third_party/googletest-release-1.11.0/googlemock \
-    third_party/googletest-release-1.11.0/googletest \
+    third_party/googletest-1.18.0/googlemock \
+    third_party/googletest-1.18.0/googletest \
     util \
     util_tests
 
@@ -56,8 +56,8 @@ app.depends = \
 # specifying the miminum link-time dependencies of each item:
 
 # NOTE: using 'CONFIG += ordered' is considered a bad practice—prefer using .depends instead.
-googlemock.depends = third_party/googletest-release-1.11.0/googletest
+googlemock.depends = third_party/googletest-1.18.0/googletest
 lib_app.depends = libstyles util lib_example_shared
-lib_tests.depends = lib_app libtestmain third_party/googletest-release-1.11.0/googletest third_party/googletest-release-1.11.0/googlemock
-libtestmain.depends = third_party/googletest-release-1.11.0/googletest third_party/googletest-release-1.11.0/googlemock
+lib_tests.depends = lib_app libtestmain third_party/googletest-1.18.0/googletest third_party/googletest-1.18.0/googlemock
+libtestmain.depends = third_party/googletest-1.18.0/googletest third_party/googletest-1.18.0/googlemock
 util_tests.depends = util libtestmain

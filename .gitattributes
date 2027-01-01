@@ -30,7 +30,6 @@
 *.vcproj text eol=crlf
 *.vcxproj text eol=crlf
 *.vsprops text eol=crlf
-/third_party/googletest-release-1.8.0/googletest/codegear/* text eol=crlf
 
 # Denote all files that are truly binary and should not be modified.
 *.a binary

@@ -18,8 +18,8 @@ SOURCES += \
 
 INCLUDEPATH += $${top_srcdir}
 
-!include(../../third_party/googletest-release-1.11.0/googlemock/googlemock.pri) { error() }
-!include(../../third_party/googletest-release-1.11.0/googletest/googletest.pri) { error() }
+!include(../../third_party/googletest-1.18.0/googlemock/googlemock.pri) { error() }
+!include(../../third_party/googletest-1.18.0/googletest/googletest.pri) { error() }
 
 target.path = $$top_exe_dir
 INSTALLS += target
