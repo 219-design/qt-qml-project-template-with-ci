@@ -33,6 +33,27 @@ jobs:
       # Fix (another kind) of azure ubuntu apt repo issue. (Unable to connect to azure.archive.ubuntu.com)
       run: sed -e 's/azure.archive.ubuntu.com/us.archive.ubuntu.com/g' -e t -e d /etc/apt/sources.list | sudo tee /etc/apt/sources.list.d/nonazure.list
 
+    # Cache the linux desktop Qt kits, to avoid wasting CI minutes waiting for
+    # the Qt downloads each time.
+    # (The save happens at the very _end_ of the job, on success only.)
+    #
+    # The '*' (star) is necessary on folder paths where we later exclude any
+    # file, because listing just a folder name and then excluding something
+    # inside it silently doesn't work:
+    # (https://github.com/actions/toolkit/issues/713).
+    - name: cache_qt_desktop_downloads
+      # To view/delete caches in github web UI: Actions >> Management >> Caches
+      uses: actions/cache@v6
+      with:
+        path: |
+          dl_third_party/Qt_desktop/6.12.0/gcc_64
+          dl_third_party/Qt_desktop/6.10.2/gcc_64
+          dl_third_party/Qt_desktop/5.15.0/gcc_64/*
+          !dl_third_party/Qt_desktop/5.15.0/gcc_64/extrabin
+        # Hash the files that decide WHICH Qt versions and modules we get, so that
+        # changing either one triggers a fresh download:
+        key: qt-desktop-${{ runner.os }}-${{ hashFiles('tools/ci/get_qt_libs.sh', 'tools/ci/rootdirhelper.bash') }}
+
     - name: run_all_tests_clang_qt5
       env:
         MYAPP_TEMPLATE_QT5: 1
@@ -55,6 +76,7 @@ jobs:
     # Note: this step RESTORES the cache here; the SAVE happens automatically
     # at the very _end_ of the job ("Post cache_gradle_downloads"), on success only.
     - name: cache_gradle_downloads
+      # To view/delete caches in github web UI: Actions >> Management >> Caches
       uses: actions/cache@v6
       with:
         path: |
