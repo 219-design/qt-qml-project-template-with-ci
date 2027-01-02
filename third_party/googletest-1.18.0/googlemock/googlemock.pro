@@ -63,6 +63,7 @@ win32 {
     # gmock-spec-builders.h by structs with reference members (as of googletest 1.18).
     QMAKE_CXXFLAGS += "\
        /wd4623 \
+       /external:I $$shell_quote($$PWD/include) \
        "
 }
 
